@@ -1657,6 +1657,7 @@
 				"googleMeet": "Google Meet",
 				"livekit": "Calnode Video (LiveKit)",
 				"phone": "Telefonanruf",
+				"phoneOutbound": "Wir rufen den Teilnehmer an",
 				"link": "Videolink",
 				"inPerson": "Vor Ort"
 			},
@@ -1666,6 +1667,7 @@
 				"meetLink": "Meet-Link",
 				"teamsLink": "Teams-Link",
 				"phone": "Telefonnummer",
+				"attendeePhone": "Telefonnummer des Teilnehmers",
 				"address": "Adresse",
 				"details": "Details",
 				"videoRoom": "Videoraum"
@@ -1697,7 +1699,8 @@
 					"notConfigured": "Zoom ist für diesen Arbeitsbereich nicht eingerichtet (ein Admin kann es unter Einstellungen → Zoom hinzufügen),",
 					"pasteFallback": "oder fügen Sie unten einen Zoom-Link ein, der für jede Buchung verwendet wird."
 				},
-				"livekit": "Für jede Buchung wird automatisch ein sicherer Videoraum erstellt — kein Link nötig. Gäste nehmen im Browser teil. (Den Server richten Sie unter Einstellungen → Video ein.)"
+				"livekit": "Für jede Buchung wird automatisch ein sicherer Videoraum erstellt — kein Link nötig. Gäste nehmen im Browser teil. (Den Server richten Sie unter Einstellungen → Video ein.)",
+				"phoneOutbound": "Das Buchungsformular fragt die Telefonnummer des Teilnehmers ab (Pflichtfeld). Sie rufen zur gebuchten Zeit an; die Nummer ist der Ort der Buchung und steht im Kalendertermin sowie in den E-Mails als Anruf-Link."
 			}
 		},
 		"invite": {
