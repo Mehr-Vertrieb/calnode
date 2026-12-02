@@ -1646,6 +1646,8 @@
 			"showTaken": "Gebuchte Zeiten als nicht verfügbar anzeigen",
 			"showTakenHint": "Gebuchte Zeiten erscheinen auf der Buchungsseite durchgestrichen, statt ausgeblendet zu werden, sodass Besucher sehen, wie sich der Kalender füllt. Angezeigt werden nur Zeiten innerhalb Ihrer Arbeitszeiten, nie der Rest Ihres Tages.",
 			"showTakenWarning": "Jeder mit dem Buchungslink kann sehen, welche Stunden belegt sind.",
+			"showNextAvailable": "Nächste verfügbare Zeit anzeigen",
+			"showNextAvailableHint": "Fügt über der Zeitenliste eine Schaltfläche hinzu, etwa „Nächste verfügbare Zeit: Mi., 18. Nov., 10:00“, die diesen Tag öffnet. Sie nutzt dieselben Zeiten, die Besucher ohnehin sehen.",
 			"allowPhoneCall": "Teilnehmern erlauben, durch Angabe ihrer Nummer einen Telefonanruf zu wählen"
 		},
 		"location": {
