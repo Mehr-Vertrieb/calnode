@@ -12,7 +12,9 @@
 ## Stand
 
 - Produktivbasis vor dieser Änderung: `2a8878c`, Image `calnode:2a8878c`.
-- Boardly-Footer, Widget-Footer und `/impressum` sowie `/datenschutz` sind lokal gebaut und gezielt geprüft; tatsächlicher Releasebeleg wird im Boardly-Produktrepo geführt.
+- Seit 04.12.2026 produktiv: aktuelles Boardly-Vektorlogo mit Schrift, Impressum und Datenschutz direkt unter der Buchungsbox, Sprachwahl erhalten, keine Calnode-Werbung oder zusätzliche Betreiberzeile. Auch der Widget-Footer enthält die zwei Rechtslinks.
+- Aktiver Produktcode `2aeb9bc60ca904127f2984e372a814f8746cea10`, Image `calnode:boardly-footer-20261204-r2`, native Docker-/OCIindex-ID `sha256:5a08ea89cee532f5fa656e0e0eb44353f5b971990052b153e51be2ef6fc5887a`. Live-Browserprüfung und getrennte unabhängige Vollprüfungen der Vor-/Nachsicherung sind abgeschlossen; 13 Nachbarn und SQLite-/Volumebestand sind erhalten.
+- Der erste Versuch wurde selektiv zurückgerollt. Der zweite wurde mit korrigierten strikten Betriebsvergleichen erfolgreich geliefert; sein erster unmittelbarer HTTP-Read traf 502, die nachgelagerte gezielte öffentliche und Browserprüfung war vollständig erfolgreich. Details: `docs/boardly-footer.md`.
 - Fachlicher Fortschritt: `Boardly/docs/Roadmap-Kundenstart.md`; hier entsteht keine zweite Roadmap.
 
 ## Technik
@@ -32,7 +34,7 @@
 
 ## Betrieb
 
-- Build über vorhandenes Dockerfile; eigener Tag `calnode:boardly-footer-20261204`.
+- Build über vorhandenes Dockerfile; eigener Tag `calnode:boardly-footer-20261204-r2`.
 - Gezielt geprüft: `go test ./internal/handler ./internal/server -run 'Test(BoardlyLegalPages|PublicPages_businessBranding|BookingSurfaces|EmbedJS)' -count=1`; im Serverpaket greift diese Auswahl nicht.
 - Rollout nur nach serieller Hostkoordination und eigener aktueller SQLite-/Config-/Imagesicherung. Nur die Imagezeile der vorhandenen `.env` ändern und den einen Compose-Service erneuern.
 - Rückweg: ursprüngliche `.env` und ursprüngliches Image, ohne Zurücksetzen der laufenden Termindatenbank.
