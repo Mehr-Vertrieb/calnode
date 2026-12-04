@@ -335,6 +335,7 @@ func New(ctx context.Context, cfg *config.Config, db *sql.DB, logger *slog.Logge
 	mux := http.NewServeMux()
 
 	// Boardly distribution: dedicated legal pages, added 2026-12-04.
+	mux.HandleFunc("GET /boardly-logo.svg", h.BoardlyLegal)
 	mux.HandleFunc("GET /impressum", h.BoardlyLegal)
 	mux.HandleFunc("GET /datenschutz", h.BoardlyLegal)
 

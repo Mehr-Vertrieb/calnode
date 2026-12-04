@@ -29,6 +29,11 @@ func TestBoardlyLegalPages(t *testing.T) {
 			}
 		})
 	}
+	logo := httptest.NewRecorder()
+	h.BoardlyLegal(logo, httptest.NewRequest("GET", "/boardly-logo.svg", nil))
+	if logo.Code != 200 || logo.Header().Get("Content-Type") != "image/svg+xml" || !strings.Contains(logo.Body.String(), "<path") || strings.Contains(logo.Body.String(), "<text") {
+		t.Fatal("logo must be a complete vector including outlined wordmark")
+	}
 	w := httptest.NewRecorder()
 	h.BoardlyLegal(w, httptest.NewRequest("GET", "/missing", nil))
 	if w.Code != 404 {

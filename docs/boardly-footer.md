@@ -2,7 +2,7 @@
 
 Änderung vom 04.12.2026 auf Basis `2a8878c` des Forks `Mehr-Vertrieb/calnode`. Dieser Boardly-Branch wird als separates Image gebaut. Andere Calnode-Instanzen erhalten dieses Image nicht automatisch.
 
-Der gemeinsame `legalFooter` in `internal/handler/templates/_shared.html` gilt für Buchungs-, Verwaltungs-, Personen- und Teamseiten. Das eingebettete Widget hat seinen eigenen Footer in `internal/handler/embed.js`. Beide enthalten Boardly, Impressum, Datenschutz und die vorhandene Betreiberzeile „Boardly · ein Service der Garcia - Consulting & Marketing GmbH“. Sprachwahl und vorhandene Cookie-Einstellungen bleiben erhalten. Die Links führen bewusst auf die stabilen Rechtstextseiten der Termininstanz: Die entsprechenden Pfade auf der heutigen Hauptwebsite lieferten beim Check HTTP 404; V2s `/impressum` ist nur eine SPA-Antwort und V2s Datenschutzerklärung beschreibt die Anwendung.
+Der gemeinsame `legalFooter` in `internal/handler/templates/_shared.html` gilt für Buchungs-, Verwaltungs-, Personen- und Teamseiten. Das eingebettete Widget hat seinen eigenen Footer in `internal/handler/embed.js`. Nach direkter Nutzerkorrektur enthalten beide an der bisherigen Stelle unmittelbar unter der Buchungsbox nur Impressum und Datenschutz; die zusätzliche Boardly-/Betreiberzeile entfällt. Sprachwahl und vorhandene Cookie-Einstellungen bleiben erhalten. Die Links führen bewusst auf die stabilen Rechtstextseiten der Termininstanz: Die entsprechenden Pfade auf der heutigen Hauptwebsite lieferten beim Check HTTP 404; V2s `/impressum` ist nur eine SPA-Antwort und V2s Datenschutzerklärung beschreibt die Anwendung.
 
 ## Rechtstextquelle und begrenzte Anpassung
 
@@ -26,3 +26,7 @@ Ausgangsstand und geänderter Stand wurden mit vorhandenen Branding-/BookingSurf
 Der Runtimebuild verwendet weiterhin das vorhandene Dockerfile und denselben Basiscommit. Nur die bestehende Boardly-Compose-Imageauswahl wird umgestellt. Aktuelles SQLite einschließlich konsistenter Onlinekopie, sämtliche anderen Volumebytes, Stackkonfiguration und Originalimage werden vor Wirkung verschlüsselt gesichert, getrennt kopiert und unabhängig vollständig gelesen; danach neue Nachsicherung mit einem anderen Leser. Alte Images und Rückfallkonfiguration bleiben erhalten. Der normale Rückweg wechselt ausschließlich das Image zurück und spielt keine alte Datenbank über neue Termine.
 
 Der tatsächliche produktive Vollzug und seine Grenzen werden im bestehenden Boardly-Produktrepo dokumentiert. Ein Git-Push allein beweist keinen Rollout.
+
+## Direkte Nutzerkorrektur: aktuelles Logo
+
+Maßgeblich ist der vom Nutzer verlinkte Vakanzkostenrechner unter `http://localhost:3001/vakanzkostenrechner`: `boardly-website/public/boardly-mark.svg` plus Schriftzug in Hanken Grotesk 800, 23px, -.03em, #16202a. Der Export enthält echte Vektorpfade einschließlich der Schrift, benötigt keine externe Schrift und ersetzt für das konfigurierte Unternehmen Boardly den unscharfen Kopf-PNG. Keine KI-Neugestaltung. Die alten violetten Boardly-PNGs aus dem Produktrepo wurden ausdrücklich verworfen. Logo und quadratische Bildmarke liegen zusätzlich als SVG/PNG auf dem Desktop.

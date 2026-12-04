@@ -16,7 +16,7 @@
 {{define "businessHeader"}}
 {{if or .LogoURL .BusinessName}}
 <header style="text-align:center;padding:24px 16px 4px;max-width:100%;box-sizing:border-box;">
-  {{if .LogoURL}}<img src="{{.LogoURL}}" alt="{{if .BusinessName}}{{.BusinessName}}{{else}}Business logo{{end}}" style="height:{{.LogoHeight}}px;width:auto;max-width:100%;opacity:{{.LogoOpacity}};display:inline-block;border:0;">{{else}}<span style="font-size:.9375rem;font-weight:600;color:#111827;">{{.BusinessName}}</span>{{end}}
+  {{if eq .BusinessName "Boardly"}}<img src="/boardly-logo.svg" alt="Boardly" width="176" height="48" style="width:176px;height:48px;max-width:100%;display:inline-block;border:0;">{{else if .LogoURL}}<img src="{{.LogoURL}}" alt="{{if .BusinessName}}{{.BusinessName}}{{else}}Business logo{{end}}" style="height:{{.LogoHeight}}px;width:auto;max-width:100%;opacity:{{.LogoOpacity}};display:inline-block;border:0;">{{else}}<span style="font-size:.9375rem;font-weight:600;color:#111827;">{{.BusinessName}}</span>{{end}}
 </header>
 {{end}}
 {{end}}
@@ -104,7 +104,6 @@
      in branding_settings.go) — a javascript: URI is rejected at write time, never at render time. */}}
 {{/* Boardly distribution: footer changed on 2026-12-04; upstream copyright/license retained. */}}
 {{define "legalFooter"}}<footer class="powered-by" aria-label="Boardly und Rechtliches">
-  <a href="https://boardly.de" target="_blank" rel="noopener noreferrer">Boardly</a>
   <a href="https://termin.boardly.de/impressum" target="_blank" rel="noopener noreferrer">Impressum</a>
   <a href="https://termin.boardly.de/datenschutz" target="_blank" rel="noopener noreferrer">{{call .T "privacy"}}</a>  <!-- nosemgrep: generic.html-templates.security.var-in-href.var-in-href -->
   {{if .TermsURL}}<a href="{{.TermsURL}}" target="_blank" rel="noopener noreferrer">{{call .T "terms"}}</a>{{end}}  <!-- nosemgrep: generic.html-templates.security.var-in-href.var-in-href -->
@@ -132,7 +131,6 @@
   });
   </script>
   {{end}}
-  <span class="boardly-operator">Boardly · ein Service der Garcia - Consulting &amp; Marketing GmbH</span>
 </footer>{{end}}
 
 {{define "demoNoindex"}}{{if .DemoMode}}<meta name="robots" content="noindex,nofollow">{{end}}{{end}}

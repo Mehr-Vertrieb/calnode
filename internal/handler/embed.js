@@ -744,7 +744,7 @@
       var toggle = this.card.querySelector('.desc-toggle');
       if (toggle) toggle.addEventListener('click', function () { self.descExpanded = !self.descExpanded; self.syncDesc(); });
       this.wrap.appendChild(this.card);
-      this.wrap.appendChild(el('div', { class: 'powered', html: '<a href="https://boardly.de" target="_blank" rel="noopener noreferrer">Boardly</a><a href="https://termin.boardly.de/impressum" target="_blank" rel="noopener noreferrer">Impressum</a><a href="https://termin.boardly.de/datenschutz" target="_blank" rel="noopener noreferrer">Datenschutz</a><span>Boardly · ein Service der Garcia - Consulting &amp; Marketing GmbH</span>' }));
+      this.wrap.appendChild(el('div', { class: 'powered', html: '<a href="https://termin.boardly.de/impressum" target="_blank" rel="noopener noreferrer">Impressum</a><a href="https://termin.boardly.de/datenschutz" target="_blank" rel="noopener noreferrer">Datenschutz</a>' }));
       this.applyStep();
       this.cw = this.wrap.getBoundingClientRect().width || this.cw;
       requestAnimationFrame(function () { self.syncDesc(); });
