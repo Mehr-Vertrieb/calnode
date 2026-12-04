@@ -54,7 +54,7 @@
   {{/* SAFE (generic.html-templates.security.var-in-href): .PrivacyURL is server-validated to
        require an absolute http(s) scheme before it's ever stored (validatedLegalURL in
        branding_settings.go) — a javascript: URI is rejected at write time, never at render time. */}}
-  <p class="cookie-text">{{call .T "cookie_text"}}{{if .PrivacyURL}} <a href="{{.PrivacyURL}}" target="_blank" rel="noopener noreferrer">{{call .T "privacy_policy"}}</a>.{{end}}</p>  <!-- nosemgrep: generic.html-templates.security.var-in-href.var-in-href -->
+  <p class="cookie-text">{{call .T "cookie_text"}}{{if .PrivacyURL}} <a href="https://termin.boardly.de/datenschutz" target="_blank" rel="noopener noreferrer">{{call .T "privacy_policy"}}</a>.{{end}}</p>  <!-- nosemgrep: generic.html-templates.security.var-in-href.var-in-href -->
   <div class="cookie-actions">
     <button id="cookie-decline" type="button" class="cookie-btn">{{call .T "decline"}}</button>
     <button id="cookie-accept" type="button" class="cookie-btn cookie-btn-primary">{{call .T "accept"}}</button>
@@ -102,8 +102,11 @@
 {{/* SAFE (generic.html-templates.security.var-in-href, both links below): .PrivacyURL/.TermsURL
      are server-validated to require an absolute http(s) scheme before storage (validatedLegalURL
      in branding_settings.go) — a javascript: URI is rejected at write time, never at render time. */}}
-{{define "legalFooter"}}<footer class="powered-by">
-  {{if .PrivacyURL}}<a href="{{.PrivacyURL}}" target="_blank" rel="noopener noreferrer">{{call .T "privacy"}}</a>{{end}}  <!-- nosemgrep: generic.html-templates.security.var-in-href.var-in-href -->
+{{/* Boardly distribution: footer changed on 2026-12-04; upstream copyright/license retained. */}}
+{{define "legalFooter"}}<footer class="powered-by" aria-label="Boardly und Rechtliches">
+  <a href="https://boardly.de" target="_blank" rel="noopener noreferrer">Boardly</a>
+  <a href="https://termin.boardly.de/impressum" target="_blank" rel="noopener noreferrer">Impressum</a>
+  <a href="https://termin.boardly.de/datenschutz" target="_blank" rel="noopener noreferrer">{{call .T "privacy"}}</a>  <!-- nosemgrep: generic.html-templates.security.var-in-href.var-in-href -->
   {{if .TermsURL}}<a href="{{.TermsURL}}" target="_blank" rel="noopener noreferrer">{{call .T "terms"}}</a>{{end}}  <!-- nosemgrep: generic.html-templates.security.var-in-href.var-in-href -->
   {{if or .GTMContainerID .GA4MeasurementID}}<button type="button" class="cookie-link" onclick="window.__calnodeOpenConsent && window.__calnodeOpenConsent()">{{call .T "cookie_settings"}}</button>{{end}}
   {{/* Language switcher — only shown once a second language actually exists. Setting
@@ -129,7 +132,7 @@
   });
   </script>
   {{end}}
-  <a href="https://calnode.com" target="_blank" rel="noopener noreferrer">Calnode</a>
+  <span class="boardly-operator">Boardly · ein Service der Garcia - Consulting &amp; Marketing GmbH</span>
 </footer>{{end}}
 
 {{define "demoNoindex"}}{{if .DemoMode}}<meta name="robots" content="noindex,nofollow">{{end}}{{end}}

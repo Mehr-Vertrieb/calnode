@@ -334,6 +334,10 @@ func New(ctx context.Context, cfg *config.Config, db *sql.DB, logger *slog.Logge
 	h, drain := BuildHandler(ctx, cfg, db, logger)
 	mux := http.NewServeMux()
 
+	// Boardly distribution: dedicated legal pages, added 2026-12-04.
+	mux.HandleFunc("GET /impressum", h.BoardlyLegal)
+	mux.HandleFunc("GET /datenschutz", h.BoardlyLegal)
+
 	// Ops
 	mux.HandleFunc("GET /healthz", h.Healthz)
 	mux.HandleFunc("GET /readyz", h.Readyz)

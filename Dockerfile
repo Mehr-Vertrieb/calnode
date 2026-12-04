@@ -84,6 +84,8 @@ FROM alpine:3.24@sha256:be2656061b536c1883c4034790e21d0a09c5aaaf51968b89368a3c03
 RUN apk add --no-cache ca-certificates tzdata
 
 COPY --from=builder /usr/local/bin/litestream /usr/local/bin/litestream
+# Boardly distribution, 2026-12-04: preserve upstream notices in the runtime image.
+COPY LICENSE TRADEMARK.md /licenses/calnode/
 COPY --from=builder /build/calnode /calnode
 COPY litestream.yml /etc/litestream.yml
 COPY entrypoint.sh /entrypoint.sh

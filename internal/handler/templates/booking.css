@@ -499,3 +499,6 @@ button, input, select, textarea { font-family: inherit; }
 .time-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(72px, 1fr)); gap: 8px; }
 .time-grid .slot-btn { padding: 12px 4px; font-variant-numeric: tabular-nums; }
 .cd.sel, .slot-btn.sel, .btn-primary { background: var(--booking-accent, #111827) !important; border-color: var(--booking-accent, #111827); color: var(--booking-accent-text, #fff) !important; }
+
+/* Boardly distribution: operator line added on 2026-12-04. */
+.powered-by .boardly-operator { flex-basis:100%; text-align:center; font-size:.75rem; line-height:1.5; color:#526477; }

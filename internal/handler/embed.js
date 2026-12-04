@@ -1,3 +1,4 @@
+// Boardly distribution: footer changed on 2026-12-04; upstream copyright/license retained.
 /* Calnode embeddable booking widget.
  *
  * A dependency-free Web Component that renders the booking flow into a Shadow DOM —
@@ -175,7 +176,7 @@
     '.card.step-cal .right-col{display:none;}' +
     '.card.step-right .cal-col{display:none;}' +
     '.card.step-right .info{display:none;}' +
-    '.powered{text-align:center;font-size:.6875rem;color:#9ca3af;padding:10px;}' +
+    '.powered{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;text-align:center;font-size:.75rem;color:#526477;padding:16px;}' +
     '.powered a{color:#6b7280;text-decoration:none;font-weight:600;}' +
     '.powered a:hover{text-decoration:underline;}' +
     '.loading{padding:48px 24px;color:#6b7280;font-size:.875rem;text-align:center;}' +
@@ -743,7 +744,7 @@
       var toggle = this.card.querySelector('.desc-toggle');
       if (toggle) toggle.addEventListener('click', function () { self.descExpanded = !self.descExpanded; self.syncDesc(); });
       this.wrap.appendChild(this.card);
-      this.wrap.appendChild(el('div', { class: 'powered', html: t(this.i18n, 'powered_by') + ' <a href="https://calnode.com" target="_blank" rel="noopener">Calnode</a>' }));
+      this.wrap.appendChild(el('div', { class: 'powered', html: '<a href="https://boardly.de" target="_blank" rel="noopener noreferrer">Boardly</a><a href="https://termin.boardly.de/impressum" target="_blank" rel="noopener noreferrer">Impressum</a><a href="https://termin.boardly.de/datenschutz" target="_blank" rel="noopener noreferrer">Datenschutz</a><span>Boardly · ein Service der Garcia - Consulting &amp; Marketing GmbH</span>' }));
       this.applyStep();
       this.cw = this.wrap.getBoundingClientRect().width || this.cw;
       requestAnimationFrame(function () { self.syncDesc(); });
